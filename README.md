@@ -1,1 +1,2 @@
-# VIDEO
+# GameBridge AI Testing — ילד גדול
+Independent test branch. No updates to the source game. Run a bounded real Chromium software rendering smoke test, then inspect the resulting stills and visible DOM state using Cloudflare's plain HTML interface. It is not a live emulator or remote-control service. All input actions are predetermined; screen changes alone do not prove the intended game action succeeded. The original song is replaced only in the runner by silence; audio and rhythm tests are excluded. Public standard GitHub runners only, no schedules, no API keys. Results are publicly accessible in this branch.

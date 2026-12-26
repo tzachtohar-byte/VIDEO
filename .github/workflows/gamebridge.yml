@@ -1,0 +1,38 @@
+name: GameBridge visual smoke test
+on:
+  push:
+    branches: [gamebridge-ai-testing]
+    paths: ['test.mjs', '.github/workflows/gamebridge.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gamebridge-yeled-gadol
+  cancel-in-progress: true
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/gamebridge-ai-testing' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install chromium
+      - name: Capture actual game with software rendering
+        run: node test.mjs
+      - name: Save report and screenshots to this branch only
+        if: always()
+        run: |
+          if [ ! -f results/report.json ]; then
+            mkdir -p results
+            printf '%s' '{"status":"failed","errors":["Runner did not produce a report. Check GitHub Actions logs."],"steps":[]}' > results/report.json
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results
+          git diff --cached --quiet || (git commit -m 'GameBridge: capture visual test evidence [skip ci]' && git push origin HEAD:gamebridge-ai-testing)
