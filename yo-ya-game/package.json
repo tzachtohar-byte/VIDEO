@@ -1,0 +1,1 @@
+{"name":"yo-ya-game","private":true,"type":"module","scripts":{"build":"esbuild src/game.js --bundle --format=esm --target=es2022 --minify --outfile=public/game.js && cp src/index.html public/index.html"},"dependencies":{"three":"^0.188.0"},"devDependencies":{"esbuild":"^0.28.2"}}
