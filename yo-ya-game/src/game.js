@@ -120,13 +120,13 @@ const start=i=>{G.ch=i;const d=CH[i];Object.assign(G,{score:0,combo:0,best:0,hp:
  t=A.now();ctl();$('#air').hidden=i!=4;hud();pop('');show('');document.body.classList.add('play')};
 const menu=()=>{G.mode='menu';document.body.classList.remove('play');A.stop();menuList();show('menu')};
 const menuList=()=>{$('#list').innerHTML=CH.map((d,i)=>`<button data-i="${i}"><span>${i+1}</span><em>${d.n}</em><i>${'★'.repeat(store['c'+i]?.s||0)}<u>${'★'.repeat(3-(store['c'+i]?.s||0))}</u></i></button>`).join('');songUI()};
-const songUI=()=>{const r=A.M.mode=='song';$('#song').textContent=r?'✓ מנגן את השיר שלך · לחזור למוזיקת המשחק':'לשחק עם השיר מהמכשיר שלי'};
+const songUI=()=>{const r=A.M.mode=='song';$('#song').textContent=r?'✓ עם השיר · לעבור למוזיקת המשחק':(()=>{try{return localStorage.yoyaKey}catch(e){}})()?'לשחק עם השיר':'לשחק עם השיר מהמכשיר שלי'};
 $('#list').onclick=e=>{const b=e.target.closest('button');if(b){A.init();intro(+b.dataset.i)}};$('#go').onclick=()=>{A.init();intro(max(0,[0,1,2,3,4,5].find(i=>!store['c'+i]?.s)??0))};$('#ib').onclick=()=>start(G.ch);$('#ic').onclick=$('#em').onclick=menu;$('#er').onclick=()=>start(G.ch);$('#en').onclick=()=>G.ch==5?menu():intro(G.ch+1);
 $('#listen').onclick=()=>{G.mode='listen';A.play(0,{dens:2});show('listenUI')};$('#lx').onclick=menu;
 const pause=v=>{if(v&&G.mode=='play'){G.mode='pause';A.pause();show('pause')}else if(!v&&G.mode=='pause'){A.resume();G.mode='play';show('')}};$('#pz').onclick=()=>pause(true);$('#pr').onclick=()=>pause(false);$('#pm').onclick=()=>{A.resume();menu()};$('#pa').onclick=()=>{A.resume();start(G.ch)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause(true);if(G.mode=='listen'){A.pause()}}else if(G.mode=='listen')A.resume()});
 $('#mu').onclick=()=>{A.mute(!A.M.muted);$('#mu').textContent=A.M.muted?'להפעיל קול':'להשתיק'};
-$('#song').onclick=()=>{if(A.M.mode=='song'){A.forget();songUI();$('#sn').textContent=''}else{A.init();$('#file').click()}};
+$('#song').onclick=()=>{if(A.M.mode=='song'){A.forget();store.synth=1;save();songUI();$('#sn').textContent=''}else{A.init();delete store.synth;save();let k=null;try{k=localStorage.yoyaKey}catch(e){}k?auto():$('#file').click()}};
 $('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#sn').textContent='טוען את השיר…';try{const ok=await A.load(f);$('#sn').textContent=ok?'השיר נטען ומסונכרן לקליפ. הוא נשמר רק בדפדפן שלך.':'נטען, אבל האורך שונה מההקלטה של הקליפ, אז הקצב עלול לזוז.'}catch(x){$('#sn').textContent='לא הצלחתי לפתוח את הקובץ. נסו mp3 או m4a.'}songUI()};
 /* ---------- input ---------- */
 const down=s=>{if(G.mode!='play')return;inp.hit.push(s);if(s>0)inp.r=1;else if(s<0)inp.l=1;else inp.a=1},up=s=>{if(s>0)inp.r=0;else if(s<0)inp.l=0;else inp.a=0};
@@ -142,5 +142,9 @@ const frame=(dt,tt)=>{shake=0;L=null;if(tt!=null)t=tt;else{const n=A.now();if(n!
 G.step=frame;G.start=start;G.CH=CH;G.c=()=>c;G.inp=inp;G.down=down;G.up=up;G.R=R;G.A=A;G.bf=bf;G.finish=finish;G.show=show;G.t=()=>t;G.intro=intro;
 const loop=n=>{requestAnimationFrame(loop);const d=(n-last)/1000;if(G.mode=='pause'||document.hidden){last=n;return}last=n;if(G.manual)return;frame(min(d,.05));
  fr++;if(d<.5)slow+=d;if(fr>=60){const a=slow/fr;fr=0;slow=0;if(a>1/34&&lvl<4){lvl++;if(lvl==1)PR=min(PR,1.15);if(lvl==2)PR=.85;if(lvl==3){key.castShadow=false}if(lvl==4)PR=.65;size()}}};
-menuList();A.saved().then(f=>{if(f){$('#sn').textContent='השיר שלך שמור כאן, לחצו על הכפתור כדי להפעיל אותו';const o=$('#song').onclick;$('#song').onclick=async()=>{if(A.M.mode=='synth'&&f){const g=f;f=null;try{await A.load(g,false);$('#sn').textContent='מנגן את השיר שלך'}catch(e){}songUI()}else o()}}});
+menuList();
+/* private song: encrypted on the site, opened only by the key in the owner's link */
+{const m=location.hash.match(/k=([\w-]{43})/);if(m){try{localStorage.yoyaKey=m[1]}catch(e){}delete store.synth;save();history.replaceState(null,'',location.pathname)}}
+const busy=v=>{G.busy=v;$('#go').disabled=$('#listen').disabled=$('#song').disabled=v;document.querySelectorAll('#list button').forEach(e=>e.disabled=v);$('#go').textContent=v?'טוען את השיר…':'לשחק'};
+const auto=async()=>{let key=null;try{key=localStorage.yoyaKey}catch(e){}if(store.synth)return;busy(true);try{let f=await A.saved();const had=!!f;if(!f&&key){const q=await fetch('/song.bin');if(!q.ok)throw 0;const d=await q.arrayBuffer(),raw=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')+'='),x=>x.charCodeAt(0)),ck=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);f=new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},ck,d.slice(12))],{type:'audio/mp4'})}if(f){await A.load(f,!had);$('#sn').textContent='מנגן את השיר'}}catch(e){console.warn(e);$('#sn').textContent='השיר לא נטען, אז מנגנת מוזיקת המשחק. רענון ינסה שוב.'}busy(false);menuList()};auto();
 $('#load').remove();show('menu');G.ready=1;requestAnimationFrame(loop);

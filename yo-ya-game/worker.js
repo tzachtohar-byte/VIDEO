@@ -1,7 +1,7 @@
 // Serves /public of this folder from the pinned GitHub commit, cached at Cloudflare's edge.
 const REPO = 'tzachtohar-byte/video', COMMIT = '__COMMIT__', DIR = 'yo-ya-game/public';
-const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', woff2: 'font/woff2', jpg: 'image/jpeg', svg: 'image/svg+xml' };
-const FILES = new Set(['index.html', 'game.js', 'suez.woff2', 'suez-latin.woff2', 'cover.jpg', 'icon.svg']);
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', woff2: 'font/woff2', jpg: 'image/jpeg', svg: 'image/svg+xml', bin: 'application/octet-stream' };
+const FILES = new Set(['index.html', 'game.js', 'suez.woff2', 'suez-latin.woff2', 'cover.jpg', 'icon.svg', 'song.bin']);
 export default {
   async fetch(req) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
