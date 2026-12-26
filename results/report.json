@@ -1,1 +1,349 @@
-{"status":"failed","errors":["Runner did not produce a report. Check GitHub Actions logs."],"steps":[]}
+{
+  "source": "https://yeled-gadol.tzachtohar.workers.dev/",
+  "startedAt": "2026-12-26T18:00:42.602Z",
+  "mode": "Chromium / SwiftShader (software)",
+  "audio": "Original song request replaced in the isolated test browser by silent WAV; audio and rhythm are not validated.",
+  "status": "partial",
+  "steps": [
+    {
+      "id": "01-home",
+      "label": "מסך פתיחה",
+      "action": "",
+      "at": "2026-12-26T18:00:44.456Z",
+      "state": {
+        "ready": true,
+        "chapterIndex": 0,
+        "sceneIndex": 0,
+        "paused": 1,
+        "mode": null,
+        "canvas": {
+          "width": 960,
+          "height": 540
+        },
+        "text": "ילד גדול\n\nהמשחק. שבעה פרקים, מהחצר של בית הספר ועד הגג. עדיף עם אוזניות.\n\nלהתחיל\nלהאזין לשיר\nפרקים\nהגדרות",
+        "buttons": [
+          {
+            "text": "להתחיל",
+            "disabled": false
+          },
+          {
+            "text": "להאזין לשיר",
+            "disabled": false
+          },
+          {
+            "text": "פרקים",
+            "disabled": false
+          },
+          {
+            "text": "הגדרות",
+            "disabled": false
+          }
+        ]
+      },
+      "image": "01-home.jpg"
+    },
+    {
+      "id": "02-options",
+      "label": "הגדרות",
+      "action": "Input delivered",
+      "at": "2026-12-26T18:00:55.297Z",
+      "state": {
+        "ready": true,
+        "chapterIndex": 0,
+        "sceneIndex": 0,
+        "paused": 1,
+        "mode": null,
+        "canvas": {
+          "width": 960,
+          "height": 540
+        },
+        "text": "ילד גדול\n\nהמשחק. שבעה פרקים, מהחצר של בית הספר ועד הגג. עדיף עם אוזניות.\n\nלהתחיל\nלהאזין לשיר\nפרקים\nהגדרות\nהגדרות\nהשיר\nאפקטים\nקושי בתופים\nכיוון קצב (אוזניות בלוטות׳)\nסגירה",
+        "buttons": [
+          {
+            "text": "להתחיל",
+            "disabled": false
+          },
+          {
+            "text": "להאזין לשיר",
+            "disabled": false
+          },
+          {
+            "text": "פרקים",
+            "disabled": false
+          },
+          {
+            "text": "הגדרות",
+            "disabled": false
+          },
+          {
+            "text": "סגירה",
+            "disabled": false
+          }
+        ]
+      },
+      "image": "02-options.jpg"
+    },
+    {
+      "id": "03-chapters",
+      "label": "רשימת פרקים",
+      "action": "Input delivered",
+      "at": "2026-12-26T18:01:07.465Z",
+      "state": {
+        "ready": true,
+        "chapterIndex": 0,
+        "sceneIndex": 0,
+        "paused": 1,
+        "mode": null,
+        "canvas": {
+          "width": 960,
+          "height": 540
+        },
+        "text": "ילד גדול\n\nהמשחק. שבעה פרקים, מהחצר של בית הספר ועד הגג. עדיף עם אוזניות.\n\nלהתחיל\nלהאזין לשיר\nפרקים\nהגדרות\nפרקים\n1\nהחצר\n☆☆☆\n2\nאסור לבכות\n3\nלברוח\n4\nהפנימייה\n5\nחדר התופים\n6\nהבום\n7\nעד היום\nסגירה",
+        "buttons": [
+          {
+            "text": "להתחיל",
+            "disabled": false
+          },
+          {
+            "text": "להאזין לשיר",
+            "disabled": false
+          },
+          {
+            "text": "פרקים",
+            "disabled": false
+          },
+          {
+            "text": "הגדרות",
+            "disabled": false
+          },
+          {
+            "text": "1\nהחצר\n☆☆☆",
+            "disabled": false
+          },
+          {
+            "text": "2\nאסור לבכות",
+            "disabled": true
+          },
+          {
+            "text": "3\nלברוח",
+            "disabled": true
+          },
+          {
+            "text": "4\nהפנימייה",
+            "disabled": true
+          },
+          {
+            "text": "5\nחדר התופים",
+            "disabled": true
+          },
+          {
+            "text": "6\nהבום",
+            "disabled": true
+          },
+          {
+            "text": "7\nעד היום",
+            "disabled": true
+          },
+          {
+            "text": "סגירה",
+            "disabled": false
+          }
+        ]
+      },
+      "image": "03-chapters.jpg"
+    },
+    {
+      "id": "04-start",
+      "label": "כניסה למשחק",
+      "action": "Input delivered",
+      "at": "2026-12-26T18:01:21.946Z",
+      "state": {
+        "ready": true,
+        "chapterIndex": 0,
+        "sceneIndex": 0,
+        "paused": 0,
+        "mode": "Object",
+        "canvas": {
+          "width": 960,
+          "height": 540
+        },
+        "text": "החצר\nלדלג",
+        "buttons": [
+          {
+            "text": "תפריט",
+            "disabled": false
+          },
+          {
+            "text": "לדלג",
+            "disabled": false
+          }
+        ]
+      },
+      "image": "04-start.jpg"
+    },
+    {
+      "id": "05-forward",
+      "label": "לחיצה על W לשתי שניות",
+      "action": "Input delivered",
+      "at": "2026-12-26T18:01:33.630Z",
+      "state": {
+        "ready": true,
+        "chapterIndex": 0,
+        "sceneIndex": 0,
+        "paused": 0,
+        "mode": "Object",
+        "canvas": {
+          "width": 960,
+          "height": 540
+        },
+        "text": "החצר\nלדלג",
+        "buttons": [
+          {
+            "text": "תפריט",
+            "disabled": false
+          },
+          {
+            "text": "לדלג",
+            "disabled": false
+          }
+        ]
+      },
+      "image": "05-forward.jpg"
+    },
+    {
+      "id": "06-left",
+      "label": "לחיצה על A לשתי שניות",
+      "action": "Input delivered",
+      "at": "2026-12-26T18:01:49.187Z",
+      "state": {
+        "ready": true,
+        "chapterIndex": 0,
+        "sceneIndex": 0,
+        "paused": 0,
+        "mode": "Object",
+        "canvas": {
+          "width": 960,
+          "height": 540
+        },
+        "text": "לאסוף את מה שזרקו לך מהתיק 0/5\nהחצר\nהם פיזרו לך את התיק בכל החצר. אל תיכנס לאור שהם רואים בו.\nלהתכופף",
+        "buttons": [
+          {
+            "text": "תפריט",
+            "disabled": false
+          },
+          {
+            "text": "להתכופף",
+            "disabled": false
+          }
+        ]
+      },
+      "image": "06-left.jpg"
+    },
+    {
+      "id": "07-space",
+      "label": "לחיצה על רווח",
+      "action": "Input delivered",
+      "at": "2026-12-26T18:02:01.728Z",
+      "state": {
+        "ready": true,
+        "chapterIndex": 0,
+        "sceneIndex": 0,
+        "paused": 0,
+        "mode": "Object",
+        "canvas": {
+          "width": 960,
+          "height": 540
+        },
+        "text": "לאסוף את מה שזרקו לך מהתיק 0/5\nהחצר\nהם פיזרו לך את התיק בכל החצר. אל תיכנס לאור שהם רואים בו.\nלהתכופף",
+        "buttons": [
+          {
+            "text": "תפריט",
+            "disabled": false
+          },
+          {
+            "text": "להתכופף",
+            "disabled": false
+          }
+        ]
+      },
+      "image": "07-space.jpg"
+    },
+    {
+      "id": "08-pause",
+      "label": "פתיחת תפריט הפסקה",
+      "action": "Input delivered",
+      "at": "2026-12-26T18:02:11.633Z",
+      "state": {
+        "ready": true,
+        "chapterIndex": 0,
+        "sceneIndex": 0,
+        "paused": 1,
+        "mode": "Object",
+        "canvas": {
+          "width": 960,
+          "height": 540
+        },
+        "text": "לאסוף את מה שזרקו לך מהתיק 0/5\nהחצר\nהם פיזרו לך את התיק בכל החצר. אל תיכנס לאור שהם רואים בו.\nלהתכופף\nהפסקה\nהשיר\nאפקטים\nקושי בתופים\nכיוון קצב (אוזניות בלוטות׳)\nלהמשיך\nהפרק מההתחלה\nפרקים",
+        "buttons": [
+          {
+            "text": "תפריט",
+            "disabled": false
+          },
+          {
+            "text": "להתכופף",
+            "disabled": false
+          },
+          {
+            "text": "להמשיך",
+            "disabled": false
+          },
+          {
+            "text": "הפרק מההתחלה",
+            "disabled": false
+          },
+          {
+            "text": "פרקים",
+            "disabled": false
+          }
+        ]
+      },
+      "image": "08-pause.jpg"
+    },
+    {
+      "id": "09-resume",
+      "label": "חזרה למשחק",
+      "action": "Input delivered",
+      "at": "2026-12-26T18:02:21.760Z",
+      "state": {
+        "ready": true,
+        "chapterIndex": 0,
+        "sceneIndex": 0,
+        "paused": 0,
+        "mode": "Object",
+        "canvas": {
+          "width": 960,
+          "height": 540
+        },
+        "text": "לאסוף את מה שזרקו לך מהתיק 0/5\nהחצר\nהם פיזרו לך את התיק בכל החצר. אל תיכנס לאור שהם רואים בו.\nלהתכופף",
+        "buttons": [
+          {
+            "text": "תפריט",
+            "disabled": false
+          },
+          {
+            "text": "להתכופף",
+            "disabled": false
+          }
+        ]
+      },
+      "error": "TimeoutError: page.screenshot: Timeout 15000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+    }
+  ],
+  "errors": [],
+  "renderer": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)"
+  },
+  "finishedAt": "2026-12-26T18:02:36.766Z"
+}
